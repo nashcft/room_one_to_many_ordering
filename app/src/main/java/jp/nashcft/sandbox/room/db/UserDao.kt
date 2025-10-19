@@ -1,6 +1,8 @@
 package jp.nashcft.sandbox.room.db
 
 import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 
@@ -23,4 +25,10 @@ interface UserDao {
         """
     )
     suspend fun getUsersWithPlaylistsByMultiMap(): Map<User, List<Playlist>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertUser(users: List<User>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertPlaylist(playlists: List<Playlist>)
 }
